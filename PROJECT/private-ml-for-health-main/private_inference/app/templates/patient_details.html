@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Report Form</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    /* Age alignment and icon positioning */
+    #age-container {
+      display: flex;
+      align-items: center;
+      margin-left: 10px;
+    }
+    #age-container label {
+      margin-right: 20px;
+    }
+    #age {
+      width: 50px;
+    }
+    
+    /* Button Styling */
+    .generate-pdf-button {
+      margin-right: 10px;
+      padding: 8px 12px;
+      background-color:  #008CBA;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .generate-pdf-button:hover {
+      background-color: #007bb5;
+    }
+    .submit-button {
+      padding: 8px 12px;
+      background-color: #008CBA;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .submit-button:hover {
+      background-color: #007bb5;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <div class="form-container" id="formContainer">
+    <h1>Patient Report Form</h1>
+    <form id="patientReportForm" action="/submit" method="POST">
+      <table>
+        <tr>
+          <td><label for="patient_id">Patient ID:</label></td>
+          <td><input type="text" id="patient_id" name="patient_id" value="{{patient_id}}" readonly></td>
+        </tr>
+        <tr>
+          <td><label for="name">Full Name:</label></td>
+          <td colspan="2"><input type="text" id="name" name="name" placeholder="Enter full name" required></td>
+        </tr>
+      <tr>
+          <td><label for="gender">Gender:</label></td>
+          <td colspan="2">
+            <select id="gender" name="gender" required>
+              <option value="" disabled selected>Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="dob">Date of Birth:</label></td>
+          <td>
+            <input type="date" id="dob" name="dob" onchange="calculateAge()">
+          </td>
+          <td id="age-container">
+            <label for="age">Age:</label>
+            <input type="text" id="age" name="age" readonly>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="contact_info">Contact Info:</label></td>
+          <td colspan="2"><input type="text" id="contact_info" name="contact_info" placeholder="Enter Phone" required></td>
+        </tr>
+        <tr>
+          <td><label for="test_date">Test Date:</label></td>
+          <td><input type="date" id="test_date" name="test_date" required></td>
+        </tr>
+        <tr>
+          <td><label for="testType">Test Type:</label></td>
+          <td colspan="2"><input type="text" id="test_type" name="test_type" placeholder="e.g., Retina Scan"></td>
+        </tr>
+        <tr>
+          <td><label for="doctor">Technician/Doctor:</label></td>
+          <td colspan="2"><input type="text" id="doctor" name="doctor" placeholder="Name of healthcare provider"></td>
+        </tr>
+      <!--  <tr>
+          <td><label for="result">Test Results:</label></td>
+          <td colspan="2">
+            <select id="result" name="result">
+              <option value="" disabled selected>Select Severity</option>
+              <option value="No_DR">No_DR</option>
+              <option value="Mild">Mild</option>
+              <option value="Moderate">Moderate</option>
+              <option value="Severe">Severe</option>
+              <option value="Proliferative_DR">Proliferative_DR</option>
+            </select>
+          </td>
+        </tr>-->
+        <tr>
+          <td><label for="result">Test Results:</label></td>
+          <td><input type="text" id="result" name="result" value="{{class_name}}" readonly></td>
+        </tr>
+        <tr>
+        <tr>
+          <td><label for="action">Recommended Actions:</label></td>
+          <td colspan="2"><textarea id="action" name="action" placeholder="Suggested actions or treatments"></textarea></td>
+        </tr>
+        <tr>
+          <td><label for="schedule">Follow-up Schedule:</label></td>
+          <td><input type="date" id="schedule" name="schedule"></td>
+        </tr>
+        <tr>
+          <td colspan="3" style="padding: 10px;">
+            <div style="display: flex; align-items: center; width: 100%;">
+              <button type="submit" class="submit-button" 
+                style="background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; margin-right: 100px;"
+                onclick="confirmAndGeneratePDF()">SUBMIT</button>
+        
+              <button type="button" class="generate-pdf-button" 
+              style="background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; margin-left: 150px;"
+        
+                onclick="confirmAndGenerate()">GENERATE PDF</button>
+            </div>
+          </td>
+        </tr>
+        
+      </table>
+    </form>
+  </div>
+  <div class="icon-container" onclick="window.location.href='/send';"></div>
+  <script>
+    function calculateAge() {
+      const dob = document.getElementById('dob').value;
+      const ageField = document.getElementById('age');
+
+      if (dob) {
+        const birthDate = new Date(dob);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDifference = today.getMonth() - birthDate.getMonth();
+
+        if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+          age--;
+        }
+
+        ageField.value = age;
+      } else {
+        ageField.value = '';
+      }
+    }
+
+    function confirmAndGeneratePDF() {
+    if (validateForm()) {
+        // Save test date and severity in sessionStorage for autofill in send.html
+        const testDate = document.getElementById("test_date").value;
+        const severity = document.getElementById("result").value;
+
+        sessionStorage.setItem("test_date", testDate);
+        sessionStorage.setItem("severity", severity);
+
+
+        const confirmPopup = confirm("Please check the entered details. Are they correct?");
+    }
+}
+
+function validateForm() {
+      const patient_id = document.getElementById('patient_id').value.trim();
+      const name = document.getElementById('name').value.trim();
+      const dob = document.getElementById('dob').value.trim();
+      const contact_info = document.getElementById('contact_info').value.trim();
+      const result = document.getElementById('result').value;
+      const gender = document.getElementById('gender').value;
+  
+      if (!patient_id) {
+        alert("Patient ID is required.");
+        return false;
+      }
+  
+      if (!name) {
+        alert("Full Name is required.");
+        return false;
+      }
+  
+      if (!dob) {
+        alert("Date of Birth is required.");
+        return false;
+      }
+  
+      if (!gender) {
+        alert("Gender is required.");
+        return false;
+      }
+  
+      if (!contact_info) {
+        alert("Contact Info is required.");
+        return false;
+      }
+  
+      if (!result) {
+        alert("Test Results are required.");
+        return false;
+      }
+  
+      return true;
+    }
+  </script>
+  <script>
+  function confirmAndGenerate() {
+  if (validateForme()) {
+      // Save test date and severity in sessionStorage for autofill in send.html
+      const testDate = document.getElementById("test_date").value;
+      const severity = document.getElementById("result").value;
+
+      sessionStorage.setItem("test_date", testDate);
+      sessionStorage.setItem("severity", severity);
+
+      const confirmPopup = confirm("Please check the entered details. Are they correct?");
+      if (confirmPopup) {
+          generatePDF();
+      }
+  }
+}
+
+function validateForme() {
+    const patient_id = document.getElementById('patient_id').value.trim();
+    const name = document.getElementById('name').value.trim();
+    const dob = document.getElementById('dob').value.trim();
+    const contact_info = document.getElementById('contact_info').value.trim();
+    const result = document.getElementById('result').value;
+    const gender = document.getElementById('gender').value;
+
+    if (!patient_id) {
+      alert("Patient ID is required.");
+      return false;
+    }
+
+    if (!name) {
+      alert("Full Name is required.");
+      return false;
+    }
+
+    if (!dob) {
+      alert("Date of Birth is required.");
+      return false;
+    }
+
+    if (!gender) {
+      alert("Gender is required.");
+      return false;
+    }
+
+    if (!contact_info) {
+      alert("Contact Info is required.");
+      return false;
+    }
+
+    if (!result) {
+      alert("Test Results are required.");
+      return false;
+    }
+
+    return true;
+  }
+
+  async function generatePDF() {
+const { jsPDF } = window.jspdf;
+const pdf = new jsPDF('p', 'mm', 'a4');
+
+// Set Title
+pdf.setFont('Helvetica', 'bold');
+pdf.setFontSize(16);
+pdf.text('Medical Report', 105, 20, { align: 'center' });
+
+// Patient Info Section
+pdf.setFontSize(12);
+pdf.setFont('Helvetica', 'normal');
+pdf.text('Full Name:', 20, 40);
+pdf.line(50, 40, 180, 40); // Underline for full name
+pdf.text(document.getElementById('name').value || '____________', 52, 39);
+
+pdf.text('Date of Birth:', 20, 50);
+pdf.line(50, 50, 100, 50); // Underline for DOB
+pdf.text(document.getElementById('dob').value || '____________', 52, 49);
+
+pdf.text('Age:', 120, 50);
+pdf.line(135, 50, 180, 50); // Underline for Age
+pdf.text(document.getElementById('age').value || '____________', 137, 49);
+
+pdf.text('Gender:', 20, 60);
+pdf.line(50, 60, 100, 60); // Underline for Gender
+pdf.text(document.getElementById('gender').value || '____________', 52, 59);
+
+pdf.text('Patient ID:', 120, 60);
+pdf.line(150, 60, 180, 60); // Underline for Patient ID
+pdf.text(document.getElementById('patient_id').value || '____________', 152, 59);
+
+pdf.text('Contact Info:', 20, 70);
+pdf.line(50, 70, 180, 70); // Underline for Contact Info
+pdf.text(document.getElementById('contact_info').value || '____________', 52, 69);
+
+// Test Details Section
+pdf.setFont('Helvetica', 'bold');
+pdf.text('Test Details', 20, 90);
+pdf.setFont('Helvetica', 'normal');
+pdf.text('Test Date:', 20, 100);
+pdf.line(50, 100, 100, 100);
+pdf.text(document.getElementById('test_date').value || '____________', 52, 99);
+
+pdf.text('Test Type:', 120, 100);
+pdf.line(150, 100, 180, 100);
+pdf.text(document.getElementById('test_type').value || '____________', 152, 99);
+
+pdf.text('Technician/Doctor:', 20, 110);
+pdf.line(60, 110, 180, 110);
+pdf.text(document.getElementById('doctor').value || '____________', 62, 109);
+
+pdf.text('Test Results:', 20, 120);
+pdf.line(50, 120, 180, 120);
+pdf.text(document.getElementById('result').value || '____________', 52, 119);
+
+pdf.text('Recommended Actions:', 20, 130);
+pdf.setFontSize(10);
+pdf.text(document.getElementById('action').value || '__________________________________________________________', 20, 135, { maxWidth: 160 });
+
+pdf.setFontSize(12);
+pdf.text('Follow-up Schedule:', 20, 150);
+pdf.line(60, 150, 100, 150);
+pdf.text(document.getElementById('schedule').value || '____________', 62, 149);
+
+// Footer Note
+pdf.setFontSize(10);
+pdf.setTextColor(150);
+pdf.text('Generated using Patient Report Form', 105, 290, { align: 'center' });
+
+// Retrieve image from sessionStorage
+const imageBase64 = sessionStorage.getItem('uploadedImage');
+if (imageBase64) {
+  const imgProps = pdf.getImageProperties(imageBase64);
+  const imgWidth = 50; // Desired image width
+  const imgHeight = (imgProps.height * imgWidth) / imgProps.width; // Maintain aspect ratio
+
+  // Place the image just below "Follow-up Schedule"
+  const imageX = 20; // Adjust X-coordinate
+  const imageY = 160; // Adjust Y-coordinate
+  pdf.addImage(imageBase64, 'JPEG', imageX, imageY, imgWidth, imgHeight);
+
+  // Add label below the image
+  pdf.setFontSize(10);
+  pdf.text('Your Retina Image', imageX + imgWidth / 2, imageY + imgHeight + 5, { align: 'center' });
+}
+
+pdf.save('Patient_Report.pdf');
+console.log("test_date", testDate);
+}
+</script>
+</body>
+</html>

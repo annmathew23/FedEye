@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRFL - Detect Diabetic Retinopathy</title>
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #e6f7ff; /* Light blue background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: #e6f7ff; /* Light blue background for the header */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: bold; /* Make the text bold */
+            font-family: 'Montserrat', sans-serif; /* Change the font */
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #007bff;
+        }
+
+        .contact-btn {
+            background-color: #007bff;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Hero Section Styles */
+        .hero {
+            position: relative;
+            background: url('static/865f386c-e217-4dae-b937-7cb1ad02751d.jpg') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 60px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        .hero p {
+            font-size: 30px;
+            margin: 10px 0 30px; /* Added margin below the paragraph */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        /* Auth Buttons Container */
+        .auth-buttons {
+            display: flex;
+            gap: 20px; /* Space between buttons */
+            z-index: 2;
+        }
+
+        /* Login Button Styles */
+        .login-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 18px;
+            color: white;
+            background-color: #28a745; /* Green background for buttons */
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: #218838; /* Darker green on hover */
+        }
+
+        .login-btn.doctor {
+            background-color: #007bff; /* Blue background for Doctor Login */
+        }
+
+        .login-btn.doctor:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+        }
+
+        /* About Section Styles */
+        #about {
+            padding: 50px;
+            background: #e6f7ff; /* Light blue background for the about section */
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .about-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Services Section Styles */
+        #services {
+            padding: 50px;
+            background: #e6f7ff; /* Light blue background for the services section */
+            text-align: center;
+        }
+
+        .services-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #ffffff;
+            margin: 20px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: #007bff;
+        }
+
+        .service-card .toggle-btn {
+            background-color: transparent;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 5px;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .service-card .toggle-btn:hover {
+            color: #007bff;
+        }
+
+        .service-description {
+            display: none;
+            margin-top: 10px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 20px;
+            }
+
+            .auth-buttons {
+                flex-direction: column; /* Stack buttons vertically on smaller screens */
+                gap: 10px; /* Reduce gap between buttons */
+            }
+
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-image {
+                justify-content: center;
+            }
+
+            .services-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+    <style>
+        /* Style for the bottom-left icon */
+        .bottom-right-icon {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            z-index: 1000;
+        }
+
+        .bottom-right-icon img {
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+        }
+    </style>
+    <!-- Add the new font (Montserrat) from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>DRFL</h1>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="contact-btn">Contact</a>
+    </header>
+
+    <section class="hero">
+        <h2>Detect Diabetic Retinopathy</h2>
+        <p>Revolutionizing Eye Care with Privacy-Preserving AI.</p>
+        <!-- Added Admin Login and Doctor Login buttons -->
+        <div class="auth-buttons">
+            <form action="/doctor-login" method="post" style="display: inline;">
+                <button type="submit" class="login-btn doctor">Doctor Login</button>
+            </form>
+            <form action="/admin-login" method="post" style="display: inline;">
+                <button type="submit" class="login-btn">Admin Login</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>About Us</h2>
+                <p>
+                    Diabetic Retinopathy is a leading cause of blindness. Our AI-powered,
+                    privacy-preserving system focuses on detecting various stages of diabetic retinopathy through advanced 
+                    analysis of fundus images. Our mission is to enhance early diagnosis and improve 
+                    patient outcomes by leveraging cutting-edge technology.
+                </p>
+            </div>
+            <div class="about-image">
+                <img src="static/about.jpg" alt="About Us Image">
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services-container">
+            <div class="service-card">
+                <img src="static/image.png" alt="Diabetic Retinopathy Detection">
+                <h3>Diabetic Retinopathy Detection</h3>
+                <button class="toggle-btn" onclick="toggleDescription(0)">▼</button>
+                <p class="service-description">Utilize cutting-edge technology to identify stages of diabetic retinopathy from fundus images.</p>
+            </div>
+            <div class="service-card">
+                <img src="static/image2.jpg" alt="Image Analysis System">
+                <h3>Image Analysis System</h3>
+                <button class="toggle-btn" onclick="toggleDescription(1)">▼</button>
+                <p class="service-description">Harness the power of AI to analyze fundus images with precision.</p>
+            </div>
+            <div class="service-card">
+                <img src="static/image3.jpg" alt="Research and Development">
+                <h3>Research and Development</h3>
+                <button class="toggle-btn" onclick="toggleDescription(2)">▼</button>
+                <p class="service-description">Drive innovation in diabetic retinopathy detection through ongoing research.</p>
+            </div>
+        </div>
+    </section>
+
+     <!-- Icon in the bottom-left corner -->
+            <div class="bottom-right-icon">
+                <a href="/faq">
+                    <img src="static/17221346.png" alt="FAQ Icon">
+                </a>
+            </div>
+
+    <footer id="contact">
+        <h3>Contact Us</h3>
+        <p>Email: <a href="mailto:sample@example.com">sample@example.com</a></p>
+        <p>Phone: <a href="tel:+1234567890">+1 234 567 890</a></p>
+        <p>© 2025 DRFL. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleDescription(index) {
+            const descriptions = document.querySelectorAll('.service-description');
+            const buttons = document.querySelectorAll('.toggle-btn');
+
+            if (descriptions[index].style.display === "none" || descriptions[index].style.display === "") {
+                descriptions[index].style.display = "block";
+                buttons[index].innerText = "▲";
+            } else {
+                descriptions[index].style.display = "none";
+                buttons[index].innerText = "▼";
+            }
+        }
+    </script>
+</body>
+</html>

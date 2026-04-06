@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #d9a7c7, #fffcdc);
+
+        }
+        .chat-container {
+            width: 470px;
+            height: 550px;
+            background: white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-header {
+            background: #7b4397;
+            background: linear-gradient(to right, #7b4397, #dc2430);
+            color: #efebe6;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            border-bottom: 2px solid #f9f7f4;
+        }
+        .chat-body {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            background-color: #fff9f3;
+        }
+        .chat-message {
+            margin: 15px 0;
+            display: flex;
+        }
+        .bot-message, .user-message {
+            max-width: 80%;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .bot-message {
+            background: #f0e6d6;
+            margin-right: auto;
+            color: #050504;
+        }
+        .user-message {
+            background:#d9a7c7;
+            color: white;
+            margin-left: auto;
+        }
+        .question-btn {
+            display: block;
+            width: calc(100% - 20px);
+            margin: 5px auto;
+            background: #ce87bb;
+            color: #100f0f;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .question-btn:hover {
+            background: #edb57c;
+            transform: translateY(-2px);
+        }
+        .question-btn:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">Helping You Understand Better 😁</div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-message bot-message">Hi there 👋<br>Please choose your category:</div>
+        </div>
+    </div>
+
+    <script>
+        const chatBody = document.getElementById('chat-body');
+
+        const categories = {
+            Admin: [
+                {
+                    questions:[
+                        'How the admin portal works?',
+                        'What all are the services in portal?'
+                    ],
+                    answers:[
+                        'You will get access to admin dashboard and there you can see various services.\nYou can access those services and work on them based on your organization\'s needs.',
+                        'The various services in the portal include managing doctors, adding doctors for the DR section, deleting doctors, updating their credentials, etc.'
+                    ]
+
+                },
+
+                {
+                    questions: [
+                        'How can I get admin authentication details?',
+                        'How do I reset my admin password?'
+                    ],
+                    answers: [
+                        'You can contact our support team via email or phone or visit our office. Once verified, we will provide you with the authentication details to log in.',
+                        'You can contact us for resetting your password. After resetting your credentials, we will notify you and send your authentication details to you.'
+                    ]
+                },
+                {
+                    questions: [
+                        'How do I add a new doctor to the DR section?',
+                        'How do I remove a doctor from the DR section?'
+                    ],
+                    answers: [
+                        'After logging in, you will reach the "Dashboard" section. Click on "Add Doctor," and fill in the details.',
+                        'Enter your ID and doctor ID to remove a doctor and click on the "Delete Doctor" button.'
+                    ]
+                },
+                {
+                    questions : [
+                        'How can I notify doctors about their credentials?',
+                        'How can I reset doctor credentials?'
+                    ],
+                    answers :[
+                        'You can notify doctors about their credentials via the email button provided in the dashboard by filling in the details.',
+                        'You can reset doctor credentials by clicking on the reset button in the dashboard and filling in the details.'
+                    ]
+                }
+            ],
+            Doctor: [
+                {
+                    questions: [
+                        'How do I view my patient list?',
+                        'How can i view patients who require immediate care?'
+                    ],
+                    answers: [
+                        'Log in and navigate to your profile section and click on "View All Patients" to see all patients.',
+                        'Go to the "Your Profile" and click on "View Severe Cases" to see patients who requires immediate care'
+                    ]
+                },
+                {
+                    questions: [
+                        'How do I access individual patient history?',
+                        'How can i send SMS to patient'
+                    ],
+                    answers: [
+                        'In Your Profile, search for a patient by ID to view their history.',
+                        'After generating report you can notify patients using the SMS button in the page.'
+                    ]
+                }
+            ]
+        };
+
+        let currentStep = 0;
+        let currentCategory = null;
+        let unselectedQuestions = [];
+
+        function loadCategoryOptions() {
+            const questionContainer = document.createElement('div');
+            questionContainer.classList.add('question-container');
+            ['Admin', 'Doctor'].forEach((category) => {
+                const categoryButton = document.createElement('button');
+                categoryButton.classList.add('question-btn');
+                categoryButton.textContent = category;
+                categoryButton.onclick = () => handleCategorySelection(category);
+                questionContainer.appendChild(categoryButton);
+            });
+            chatBody.appendChild(questionContainer);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function handleCategorySelection(category) {
+            currentCategory = category;
+            currentStep = 0;
+            unselectedQuestions = [];
+
+            const userMessageElement = document.createElement('div');
+            userMessageElement.classList.add('chat-message', 'user-message');
+            userMessageElement.textContent = category;
+            chatBody.appendChild(userMessageElement);
+
+            const questionContainer = chatBody.querySelector('.question-container');
+            if (questionContainer) {
+                questionContainer.remove();
+            }
+
+            loadNextQuestions();
+        }
+
+        function loadNextQuestions() {
+            const questionContainer = chatBody.querySelector('.question-container');
+            if (questionContainer) {
+                questionContainer.remove();
+            }
+
+            const questionContainerNew = document.createElement('div');
+            questionContainerNew.classList.add('question-container');
+
+            const currentFlow = categories[currentCategory][currentStep] || { questions: [] };
+            const combinedQuestions = [...unselectedQuestions, ...currentFlow.questions];
+
+            combinedQuestions.forEach((question) => {
+                const questionButton = document.createElement('button');
+                questionButton.classList.add('question-btn');
+                questionButton.textContent = question;
+
+                let answer = '';
+                for (const flow of categories[currentCategory]) {
+                    const index = flow.questions.indexOf(question);
+                    if (index !== -1) {
+                        answer = flow.answers[index];
+                        break;
+                    }
+                }
+
+                questionButton.onclick = () => handleQuestionClick(question, answer);
+                questionContainerNew.appendChild(questionButton);
+            });
+
+            chatBody.appendChild(questionContainerNew);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function handleQuestionClick(selectedQuestion, answer) {
+            const questionContainer = chatBody.querySelector('.question-container');
+            if (questionContainer) {
+                questionContainer.remove();
+            }
+
+            const userMessageElement = document.createElement('div');
+            userMessageElement.classList.add('chat-message', 'user-message');
+            userMessageElement.textContent = selectedQuestion;
+            chatBody.appendChild(userMessageElement);
+
+            const botMessageElement = document.createElement('div');
+            botMessageElement.classList.add('chat-message', 'bot-message');
+            botMessageElement.textContent = answer;
+            chatBody.appendChild(botMessageElement);
+
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            unselectedQuestions = unselectedQuestions.filter(q => q !== selectedQuestion);
+
+            if (currentStep < categories[currentCategory].length) {
+                const currentFlow = categories[currentCategory][currentStep];
+                const currentFlowUnselected = currentFlow.questions.filter(q => q !== selectedQuestion);
+                unselectedQuestions.push(...currentFlowUnselected);
+            }
+
+            currentStep++;
+            setTimeout(() => loadNextQuestions(), 500);
+        }
+
+        loadCategoryOptions();
+    </script>
+</body>
+</html>

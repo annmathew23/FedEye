@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="//stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" crossorigin="anonymous">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle, #1d2b64, #ffffff);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+
+
+    #toggleSidebar {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background: #ff7f50;
+      color: #ffffff;
+      border: none;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 12px 18px;
+      border-radius: 50px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      z-index: 2000;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    #toggleSidebar:hover {
+      transform: scale(1.1);
+      background: #ffab76;
+    }
+
+    #sidebar {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 300px;
+      height: 100%;
+      background: linear-gradient(to bottom, #1d2b64, #3e92cc);
+      color: #ffffff;
+      transition: all 0.4s ease;
+      z-index: 10000;
+      box-shadow: 4px 0 8px rgba(0, 0, 0, 0.2);
+    }
+
+    #sidebar.open {
+      left: 0;
+    }
+
+    #sidebar ul {
+      list-style: none;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    #sidebar ul li {
+      margin-bottom: 20px;
+    }
+
+    #sidebar ul li button {
+      width: 100%;
+      color: #1d2b64;
+      background: #ffffff;
+      border: none;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 50px;
+      transition: transform 0.3s, background 0.3s ease;
+    }
+
+    #sidebar ul li button:hover {
+      transform: scale(1.05);
+      background: #ff7f50;
+      color: #ffffff;
+    }
+
+    #sidebar .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #ff7f50;
+      color: #ffffff;
+      border: none;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 11000;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    #sidebar .close-btn:hover {
+      transform: scale(1.2);
+      background: #ffab76;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+      max-width: 900px;
+    }
+
+    .jumbotron {
+      background: transparent;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .jumbotron h3 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .row {
+      margin-top: 30px;
+    }
+
+    #add_border {
+      border-right: 3px solid rgba(255, 255, 255, 0.3);
+      padding-right: 20px;
+    }
+
+    i {
+      color: #ff7f50;
+    }
+
+    form .form-control-file {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 18px;
+      color: #1d2b64;
+      font-weight: 600;
+    }
+
+    form .btn {
+      font-weight: 700;
+      font-size: 18px;
+      transition: transform 0.3s ease, background 0.3s ease;
+      background: #1d2b64;
+      color: #ffffff;
+    }
+
+    form .btn:hover {
+      transform: scale(1.1);
+      background: #ff7f50;
+    }
+
+    .description p {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #ffd700;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .spinner-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 9999;
+    }
+
+    .container-spinner {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+    .wrapper {
+        display: flex;
+        position: relative;
+        top: -35px;
+        transform: scale(1.5);
+      }
+      .loader {
+        height: 25px;
+        width: 1px;
+        position: absolute;
+        animation: rotate 3.5s linear infinite;
+      }
+      .loader .dot {
+        top: 30px;
+        height: 7px;
+        width: 7px;
+        background: #0079d7 ;
+        border-radius: 50%;
+        position: relative;
+      }
+
+    .text {
+      margin-top:20px;
+        font-size: 25px;
+        font-weight: 400;
+        font-family: 'Poppins', sans-serif;
+        color: #0079d7;
+
+    }
+
+    @keyframes rotate {
+      30% {
+        transform: rotate(220deg);
+      }
+
+      40% {
+        transform: rotate(450deg);
+        opacity: 1;
+      }
+
+      75% {
+        transform: rotate(720deg);
+        opacity: 1;
+      }
+
+      76% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 0;
+        transform: rotate(0deg);
+      }
+    }
+    .loader:nth-child(1) {
+        animation-delay: 0.15s;
+      }
+      .loader:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+      .loader:nth-child(3) {
+        animation-delay: 0.45s;
+      }
+      .loader:nth-child(4) {
+        animation-delay: 0.6s;
+      }
+      .loader:nth-child(5) {
+        animation-delay: 0.75s;
+      }
+      .loader:nth-child(6) {
+        animation-delay: 0.9s;
+      }
+
+  </style>
+  <script src="https://kit.fontawesome.com/33b3cdea20.js" crossorigin="anonymous"></script>
+  <title>WE CARES GOD CURES</title>
+</head>
+
+<body>
+  <!--<button id="toggleSidebar">&#9776;</button>
+
+  <div id="sidebar">
+    <h4>Menu</h4>
+    <ul>
+      <li>
+        <form method="POST" action="/show_severe_cases" style="display: inline;">
+          <button type="submit" class="btn btn-link text-white p-0">Show Severe Cases</button>
+        </form>
+      </li>
+      <li><a href="#">Future Option 1</a></li>
+      <li><a href="#">Future Option 2</a></li>
+    </ul>
+  </div>-->
+  
+
+<!-- Style block for custom button styles -->
+<style>
+  .custom-buttons {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .custom-buttons button {
+    margin: 0 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .view-all-btn {
+    background-color: #007bff;
+    color: white;
+  }
+
+  .view-all-btn:hover {
+    background-color: #0056b3;
+  }
+
+  .severe-cases-btn {
+    background-color: #dc3545;
+    color: white;
+  }
+
+  .home-btn {
+    background-color: #0056b3;
+    color: white;
+  }
+  .severe-cases-btn:hover {
+    background-color: #a71d2a;
+  }
+</style>
+
+<style>
+  /* Container for the profile icon */
+  #profile-container {
+      position: fixed; /* Fixed position ensures it stays at the top-right corner */
+      top: 10px; /* Distance from the top of the page */
+      right: 10px; /* Distance from the right of the page */
+      width: 70px; /* Adjust size as needed */
+      height: 70px; /* Same as width for a circular shape */
+      border-radius: 50%; /* Makes the container circular */
+      overflow: hidden; /* Ensures the image fits within the circle */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ccc; /* Optional: Adds a border for better visibility */
+      background-color: #f0f0f0; /* Optional: Fallback background color */
+      z-index: 1000; /* Ensures it stays above other elements */
+      cursor: pointer; /* Indicates it's clickable */
+  }
+
+  /* Style for the profile image */
+  #profile-icon img {
+      width: 100%; /* Ensures the image fills the container */
+      height: 100%; /* Ensures the image fills the container */
+      object-fit: cover; /* Ensures the image scales properly within the circle */
+  }
+</style>
+
+
+<!-- Profile Icon -->
+<div id="profile-container">
+  <a href="/upload">
+      <div id="profile-icon">
+          <!-- The default or dynamic image will be displayed here -->
+          <img id="profile-image" src="/static/doctors-transparent-icon-10.png" alt="Profile Image" />
+      </div>
+  </a>
+</div>
+
+<!-- Buttons with form actions to connect with Flask routes -->
+<div class="custom-buttons">
+  <form action="/view_all_patients" method="POST" style="display: inline;">
+    <button class="view-all-btn" type="submit">View All Patients</button>
+  </form>
+  <form action="/show_severe_cases" method="POST" style="display: inline;">
+    <button class="severe-cases-btn" type="submit">Show Severe Cases</button>
+  </form>
+  <!-- Home Button -->
+  <form action="/homey" method="GET" style="display: inline;">
+    <button class="btn btn-success" type="submit">Home</button>
+  </form>
+</div>
+
+
+<!-- Main Container -->
+<div class="container">
+  <div class="jumbotron text-center">
+    <h3>Diabetic Retinopathy Diagnosis</h3>
+  </div>
+  
+  <div class="row">
+    <!-- Image Upload Section -->
+    <div class="col-lg-6 col-xs-12 text-center" id="add_border">
+      <div id="imagePreviewContainer">
+        <i class="fas fa-hospital-user fa-8x mb-3" id="hospitalIcon"></i>
+      </div>
+      <form class="form-signin" method="post" enctype="multipart/form-data" action="/diagnose" onsubmit="showSpinner()">
+        <p class="h4 mb-3 font-weight-normal" id="uploadText">Upload your scan here!</p>
+        <input type="file" name="file" class="form-control-file mb-3" id="inputfile" accept="image/*" onchange="previewImage(event)" required>
+        <button class="btn btn-lg btn-primary btn-block" id="submitBtn" type="submit">Get Diagnosis</button>
+    </form>
+    
+    </div>
+    
+    <!-- Patient Details Section -->
+    <div class="col-lg-6 col-xs-12 text-center">
+      <i class="fas fa-laptop-code fa-8x mb-4"></i>
+      <div class="description">
+        <p class="h4 mb-2 font-weight-normal">Patient Details</p>
+      </div>
+      <form class="form-inline justify-content-center mt-3" method="POST" action="/search_patient">
+        <input class="form-control mr-2" type="text" name="patient_id" id="patient_id" placeholder="Enter Patient ID" aria-label="Search" style="width: 60%;" required>
+        <button class="btn btn-secondary mr-2" type="button" onclick="startVoiceSearch()" title="Click for Voice Search">
+          <i class="fas fa-microphone"></i>
+        </button>
+        <button class="btn btn-danger" type="submit">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Spinner Overlay -->
+<div class="spinner-overlay" id="spinnerOverlay">
+  <div class="container-spinner">
+    <div class="wrapper">
+      <div class="loader">
+        <div class="dot"></div>
+      </div>
+      <div class="loader">
+        <div class="dot"></div>
+      </div>
+      <div class="loader">
+        <div class="dot"></div>
+      </div>
+      <div class="loader">
+        <div class="dot"></div>
+      </div>
+      <div class="loader">
+        <div class="dot"></div>
+      </div>
+      <div class="loader">
+        <div class="dot"></div>
+      </div>
+    </div>
+    <div class="text">Please wait</div>
+  </div>
+</div>
+
+
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleSidebar = document.getElementById('toggleSidebar');
+
+    toggleSidebar.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+    }
+
+    function showSevereCases() {
+      alert('Severe cases will be displayed here!');
+    }
+
+    function showSpinner() {
+      document.getElementById("spinnerOverlay").style.display = "block";
+    }
+
+    $('#inputfile').bind('change', function () {
+      let ext = $('#inputfile').val().split('.').pop().toLowerCase();
+      if ($.inArray(ext, ['jpg', 'jpeg', 'png']) == -1) {
+        $("#inputfile").val(null);
+        alert('Only jpeg/jpg/png files are allowed!');
+      }
+    });
+
+    $('#submitBtn').click(function () {
+      if (!$('#inputfile').val()) {
+        alert('Please upload an image before clicking Get Diagnosis!');
+      } else {
+        $(this).closest('form').submit();
+      }
+    });
+
+    function startVoiceSearch() {
+      if (!('webkitSpeechRecognition' in window)) {
+        alert('Your browser does not support voice search.');
+        return;
+      }
+
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onresult = function (event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById('patient_id').value = transcript.trim();
+      };
+
+      recognition.onerror = function (event) {
+        alert('Error occurred during voice recognition: ' + event.error);
+      };
+
+      recognition.start();
+    }
+    </script>
+ <script>
+  function previewImage(event) {
+    const file = event.target.files[0];
+    const previewContainer = document.getElementById("imagePreviewContainer");
+    const hospitalIcon = document.getElementById("hospitalIcon");
+    const uploadText = document.getElementById("uploadText"); // Element for dynamic text
+  
+    // Check if file is selected and is an image
+    if (file && file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        // Replace the hospital icon with the image preview
+        hospitalIcon.style.display = "none"; // Hide the hospital icon
+        previewContainer.innerHTML = `<img src="${e.target.result}" alt="Image Preview" style="max-width: 100%; max-height: 200px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);">`;
+  
+        // Change the text dynamically
+        uploadText.textContent = "Your scan preview:";
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+  
+ </script> 
+     <script>
+      document.getElementById('inputfile').addEventListener('change', function () {
+        const file = this.files[0];
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+          sessionStorage.setItem('uploadedImage', e.target.result); // Save Base64 string
+        };
+
+        if (file) {
+          reader.readAsDataURL(file);
+        }
+      });
+    </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+          const profileImage = document.getElementById('profile-image');
+  
+          try {
+              // Fetch the profile image URL from the Flask route
+              const response = await fetch('/get_profile_image');
+              if (!response.ok) {
+                  throw new Error('Failed to fetch profile image');
+              }
+  
+              const data = await response.json();
+  
+              // Check if the imageUrl exists in the response
+              if (data.imageUrl) {
+                  // Update the profile image src
+                  profileImage.src = `/${data.imageUrl}`;
+              } else {
+                  console.warn('No profile image found for this user');
+              }
+          } catch (error) {
+              console.error('Error fetching profile image:', error);
+          }
+      });
+  </script>
+  
+</body>
+
+</html>

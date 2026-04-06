@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Severe Cases</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffffff, #ffffff); /* Light purple gradient */
+            color: #000; /* All text in black */
+            min-height: 100vh;
+        }
+
+        h1 {
+            background-color: #ba9eef; /* Purple header */
+            color: #000; /* Black text */
+            text-align: center;
+            padding: 25px;
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Table Styles */
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        table:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            color: #000; /* Black text */
+        }
+
+        th {
+            background-color: #ba9eef; /* Purple header */
+            color: #000; /* Black text */
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9; /* Light gray for even rows */
+        }
+
+        tr:hover {
+            background-color: #f1f1f1; /* Hover effect for rows */
+            transition: background-color 0.3s ease;
+        }
+
+        /* Button Styles */
+        a {
+            display: inline-block;
+            margin: 20px 40px; /* Adjusted margin for alignment */
+            text-align: center;
+            text-decoration: none;
+            color: #000; /* Black text */
+            background-color: #dc3545; /* Red button */
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #bd2130; /* Darker red on hover */
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 24px;
+                padding: 20px;
+            }
+
+            table {
+                width: 95%;
+                margin: 20px auto;
+            }
+
+            th, td {
+                padding: 12px;
+            }
+
+            a {
+                margin: 20px auto;
+                display: block;
+                width: 80%;
+                text-align: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        table, a {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <h1>Severe Diabetic Retinopathy Cases</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Patient Name</th>
+                <th>Severity</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for case in severe_cases %}
+            <tr>
+                <td>{{ case.name }}</td>
+                <td>{{ case.result }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/index.html">Back To Profile</a>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="//stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" crossorigin="anonymous">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg,  #ffffff, #a4afde);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin: 0;
+    }
+
+    .form-signin {
+      background: #2c3e50;
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.5);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    .form-signin h3 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #f39c12;
+      margin-bottom: 20px;
+    }
+
+    .form-signin p {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #ecf0f1;
+    }
+
+    .form-signin i {
+      color: #f8673b;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #1abc9c, #16a085);
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      margin-top: 20px;
+      transition: transform 0.3s, background 0.3s ease;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #48c9b0, #1abc9c);
+    }
+  </style>
+  <script src="https://kit.fontawesome.com/33b3cdea20.js" crossorigin="anonymous"></script>
+  <title>Diagnosis Result</title>
+</head>
+
+<body>
+  <form class="form-signin">
+    <i class="fas fa-diagnoses fa-6x"></i>
+    <h3>Diagnosis: {{ class_name }}</h3>
+    <p>Please Click on the button below to generate Report</p>
+    <button type="button" class="btn btn-primary" onclick="window.location.href='/patient_details'">
+      Generate Report
+    </button>
+  </form>
+
+ <!--- <script>
+    function generateReport() {
+      alert("Generating Report...");
+      window.location.href = 'patientdetails.html';
+
+      // Add your report generation logic here, such as window.open() or backend integration
+    }
+  </script>
+  <script src="//code.jquery.com/jquery-3.3.1.slim.min.js" crossorigin="anonymous"></script>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" crossorigin="anonymous"></script>
+  <script src="//stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRFL - Detect Diabetic Retinopathy</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f8f8f8;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            color: #007bff;
+        }
+
+
+        .hero {
+            position: relative;
+            background: url('static/865f386c-e217-4dae-b937-7cb1ad02751d.jpg') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 60px; /* Increased font size */
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 30px; /* Increased font size */
+            margin: 10px 0 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 18px;
+            color: white;
+            background-color: #28a745;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .hero .btn:hover {
+            background-color: #218838;
+        }
+
+        .contact-btn {
+            background-color: #007bff;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .contact-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+        .auth-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.login-btn {
+    background-color: #17a2b8; /* Use a distinct color for login buttons */
+    padding: 10px 20px;
+    color: white;
+    border-radius: 5px;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #138496; /* Darker shade for hover effect */
+}
+
+/* About Us Section */
+#about {
+    padding: 50px;
+    background-color: #f0f0f0;
+}
+
+.about-container {
+    display: flex;
+    align-items: center; /* Vertically centers content */
+    justify-content: flex-start; /* Ensures content aligns left to right */
+    gap: 30px;
+    flex-wrap: wrap; /* Makes it responsive */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-text {
+    flex: 1;
+    text-align: left;
+}
+
+.about-text h2 {
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.about-image {
+    flex: 1; /* Ensures the image takes equal space as text */
+    display: flex;
+    justify-content: flex-end; /* Aligns the image to the right */
+}
+
+.about-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column; /* Stacks content vertically on smaller screens */
+        text-align: center;
+    }
+
+    .about-image {
+        justify-content: center; /* Centers the image on mobile */
+    }
+
+    .about-image img {
+        width: 80%; /* Makes the image smaller on smaller screens */
+    }
+}
+
+  /* Services Section */
+  .services-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.service-card {
+    width: 300px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+    position: relative;
+}
+
+.service-card:hover {
+    transform: scale(1.05);
+}
+
+.service-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.service-card .toggle-btn {
+    background-color: transparent;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 5px;
+    color: #333;
+}
+
+.service-card .toggle-btn:hover {
+    color: #007bff;
+}
+
+.service-description {
+    display: none;
+    margin-top: 10px;
+    font-size: 18px;
+    color: #555;
+}
+
+/* Footer Section */
+footer {
+    margin-top: 50px;
+}
+
+footer a:hover {
+    color: #00bfff; /* Highlight color for links when hovered */
+}
+
+footer h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+
+    </style>
+    <style>
+        /* Style for the bottom-left icon */
+        .bottom-right-icon {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            z-index: 1000;
+        }
+
+        .bottom-right-icon img {
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <h1>DRFL</h1>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <!--<a href="#doctor-login" class="login-btn">Doctor Login</a>-->
+            <form action="/doctor-login" method="post" style="display: inline;">
+                <button type="submit" class ="login-btn">Doctor Login</button>
+            </form>
+            <form action="/admin-login" method="post" style="display: inline;">
+                <button type="submit" class="login-btn">Admin Login</button>
+            </form>
+        </div>
+        
+        <a href="#contact" class="contact-btn">Contact</a>
+    </header>
+    
+
+    <section class="hero">
+        <h2>Detect Diabetic Retinopathy</h2>
+        <p>Revolutionizing Eye Care with Privacy-Preserving AI.</p>
+        <a href="#services" class="btn">Get Started</a>
+    </section>
+
+    <section id="about">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>About Us</h2>
+                <p>
+                    Diabetic Retinopathy is a leading cause of blindness. Our AI-powered,
+                    privacy-preserving system focuses on detecting various stages of diabetic retinopathy through advanced 
+                    analysis of fundus images. Our mission is to enhance early diagnosis and improve 
+                    patient outcomes by leveraging cutting-edge technology.
+                </p>
+            </div>
+            <div class="about-image">
+                <img src="static/about.jpg" alt="About Us Image">
+            </div>
+        </div>
+    </section>
+    
+    <section id="services" style="text-align: center; margin: 50px auto;">
+        <h2>Our Services</h2>
+        <div class="services-container">
+            <div class="service-card">
+                <img src="static/image.png" alt="Diabetic Retinopathy Detection">
+                <h3>Diabetic Retinopathy Detection</h3>
+                <button class="toggle-btn" onclick="toggleDescription(0)">▼</button>
+                <p class="service-description">Utilize cutting-edge technology to identify stages of diabetic retinopathy from fundus images.</p>
+            </div>
+            <div class="service-card">
+                <img src="static/image2.jpg" alt="Image Analysis System">
+                <h3>Image Analysis System</h3>
+                <button class="toggle-btn" onclick="toggleDescription(1)">▼</button>
+                <p class="service-description">Harness the power of AI to analyze fundus images with precision.</p>
+            </div>
+            <div class="service-card">
+                <img src="static/image3.jpg" alt="Research and Development">
+                <h3>Research and Development</h3>
+                <button class="toggle-btn" onclick="toggleDescription(2)">▼</button>
+                <p class="service-description">Drive innovation in diabetic retinopathy detection through ongoing research.</p>
+            </div>
+        </div>
+        <!-- Icon in the bottom-left corner -->
+    <div class="bottom-right-icon">
+        <a href="/faq">
+            <img src="static/17221346.png" alt="FAQ Icon">
+        </a>
+    </div>
+    </section>
+    
+    <footer id="contact">
+        <div style="background-color: #0a0a0a; color: #ffffff; text-align: center; padding: 20px;">
+            <h3>Contact Us</h3>
+            <p>Email: <a href="mailto:sample@example.com" style="color: #ffffff; text-decoration: none;">sample@example.com</a></p>
+            <p>Phone: <a href="tel:+1234567890" style="color: #ffffff; text-decoration: none;">+1 234 567 890</a></p>
+            <p style="margin-top: 10px;">© 2025 DRFL. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        function toggleDescription(index) {
+            const descriptions = document.querySelectorAll('.service-description');
+            const buttons = document.querySelectorAll('.toggle-btn');
+    
+            if (descriptions[index].style.display === "none" || descriptions[index].style.display === "") {
+                descriptions[index].style.display = "block";
+                buttons[index].innerText = "▲";
+            } else {
+                descriptions[index].style.display = "none";
+                buttons[index].innerText = "▼";
+            }
+        }
+    </script>
+    </body>
+    
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Severe Cases</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom right, #e0e7ff, #cfe2f3);
+        }
+
+        h1 {
+            background-color: #6f42c1;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #6f42c1;
+            color: white;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e8e8e8;
+        }
+
+        a {
+            display: inline-block;
+            margin: 20px auto 20px 40px; /* Adjusted the margin to move the button to the right */
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            background-color: #dc3545;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #bd2130;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1>Severe Diabetic Retinopathy Cases</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Patient Name</th>
+                <th>Severity</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for case in severe_cases %}
+            <tr>
+                <td>{{ case.name }}</td>
+                <td>{{ case.result }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/index.html">Back To Profile</a>
+</body>
+</html>

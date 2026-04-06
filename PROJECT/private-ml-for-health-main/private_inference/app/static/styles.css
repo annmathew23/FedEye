@@ -1,0 +1,166 @@
+/* Importing Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap');
+
+/* Base Styles */
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #9c9fa3;
+  color: #333;
+}
+
+/* Form Container */
+.form-container {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 30px;
+  background: linear-gradient(135deg, #b7c6d6, #f8f9fc);
+  border-radius: 20px;
+  border-color:#4cae4c;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e1e5ed;
+}
+
+/* Enhanced Heading */
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 3rem;
+  color: black;
+  -webkit-background-clip: text;
+  background-clip: text;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+/* Decorative underline */
+h1:after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 5px;
+  background: black;
+  margin: 15px auto 0;
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Label Styles */
+label {
+  display: ruby-base-container;
+  margin-bottom: 6px;
+  font-size: 1.4rem;
+  font-style:oblique;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-weight: 600;
+  color: #000000;
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+  width: 90%;
+  padding: 12px;
+  margin-top: 6px;
+  margin-bottom: 20px;
+  border: 1px solid #d0d4dd;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 1rem;
+  font-family: 'Roboto', sans-serif;
+  background-color: #fdfdfd;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #13025c;
+  box-shadow: 0 0 8px rgba(92, 184, 92, 0.3);
+  outline: none;
+}
+
+textarea {
+  height: 120px;
+  resize: none;
+}
+
+/* Radio and Checkbox */
+input[type="radio"],
+input[type="checkbox"] {
+  margin-right: 10px;
+  accent-color: #220266;
+  cursor: pointer;
+}
+
+/* Individual Field Backgrounds */
+input#patientID,
+input#fullName,
+input#dob,
+input#age,
+input#contactInfo,
+textarea#medicalHistory,
+textarea#eyeConditions,
+input#testDate,
+input#testType,
+input#technician,
+textarea#testResults,
+textarea#recommendations,
+textarea#followUp {
+  background-color: #f8fbfd;
+}
+
+/* Submit Button */
+.submit-button {
+  background-color: #616388;
+  color: #ffffff;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-align: center;
+  display: inline-block;
+  width: 100%;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.submit-button:hover {
+  background-color: #4cae4c;
+  transform: translateY(-2px);
+}
+
+.submit-button:active {
+  background-color: #45a049;
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .form-container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+  }
+
+  .submit-button {
+    font-size: 1rem;
+  }
+}

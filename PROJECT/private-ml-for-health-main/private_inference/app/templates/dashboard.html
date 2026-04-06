@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        /* Container for email input with validation icon */
+        .input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+    
+        /* Adjust input padding to prevent overlap */
+        input {
+            padding-right: 30px;
+            font-size: 16px;
+            width: 100%;
+        }
+    
+        /* Position validation icon inside the input field */
+        .status-icon {
+            position: absolute;
+            right: 10px;
+            font-size: 20px;
+            pointer-events: none; /* Prevent icon from blocking input clicks */
+        }
+    
+        /* Password container for visibility toggle */
+        .password-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+    
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            cursor: pointer;
+        }
+    </style>
+    
+<!-- CSS for Password Field -->
+<style>
+    .password-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    
+    .password-container input {
+        flex: 1;
+        padding-right: 35px; /* Space for icon */
+    }
+    
+    .toggle-password {
+        position: absolute;
+        right: 10px;
+        cursor: pointer;
+        font-size: 20px;
+        color: #555;
+    }
+    .toggle-password:hover {
+        color: #000;
+    }
+    </style>
+    <style>
+        /* General body styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        /* Header styling */
+        h1 {
+            text-align: center;
+            background-color: #49719b;
+            color: white;
+            padding: 20px 0;
+            margin: 0;
+        }
+
+        h2 {
+            margin-top: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            background-color: #4175ae;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: #000000;
+        }
+
+        .logout-btn {
+            background-color: #dc3545;
+        }
+
+        .logout-btn:hover {
+            background-color: #020202;
+        }
+
+        /* Form container styling */
+        #add-form-container, #delete-form-container, #reset-form-container {
+            display: none;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px auto;
+            box-shadow: 0 2px 4px rgba(69, 68, 68, 0.1);
+            max-width: 500px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6da1d8;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        /* Doctor table styling */
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: #f6f3f3;
+    border: 3px solid #2e2c2c; /* Increased border width */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+table, th, td {
+    border: 3px solid #bb2f2f; /* Increased border width */
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    border: 3px solid #2c2b2b; /* Increased border width */
+}
+
+th {
+    background-color: #52cef0;
+    color: white;
+    border: 3px solid #3c3939; /* Increased border width */
+}
+
+tr:nth-child(even) {
+    background-color: #eee8e8;
+}
+
+tr:hover {
+    background-color: #f1f9ff;
+}
+
+
+        /* Email icon */
+        #email-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+        }
+
+        #email-icon img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #email-icon img:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Admin Dashboard</h1>
+
+    <div style="text-align: center; margin: 20px 0;">
+        <form action="/logout" method="POST" style="display: inline;">
+            <button type="submit" class="btn logout-btn">Logout</button>
+        </form>
+        <button class="btn" id="add-doctor-btn">Add Doctor</button>
+        <button class="btn" id="delete-doctor-btn">Delete Doctor</button>
+        <button class="btn" id="reset-password-btn">Reset Password</button>
+    </div>
+
+ <!-- Add Google Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+
+<!-- Add Doctor Form -->
+<div id="add-form-container">
+    <form id="add-doctor-form">
+        <label for="doctor-id">Doctor ID:</label>
+        <input type="text" id="doctor-id" name="doctor-id" required>
+
+        <label for="doctor-name">Name:</label>
+        <input type="text" id="doctor-name" name="doctor-name" required>
+
+        <label for="doctor-email">Email ID:</label>
+        <div class="input-container">
+            <input type="email" id="doctor-email" name="doctor-email" oninput="verifyEmail()" required>
+            <span id="email-status" class="status-icon"></span>
+        </div>
+
+        <label for="password">Password:</label>
+        <div class="password-container">
+            <input type="password" id="password" name="password" required>
+            <span class="material-icons toggle-password" onclick="togglePassword('password', this)">visibility_off</span>
+        </div>
+
+        <label for="confirm-password">Confirm Password:</label>
+        <div class="password-container">
+            <input type="password" id="confirm-password" name="confirm-password" required>
+            <span class="material-icons toggle-password" onclick="togglePassword('confirm-password', this)">visibility_off</span>
+        </div>
+
+        <button type="submit" class="btn">Add Doctor</button>
+    </form>
+</div>
+
+    <!-- Delete Doctor Form -->
+    <div id="delete-form-container">
+        <form id="delete-doctor-form" method="POST" action="/delete-doctor">
+            <!--<label for="admin_id">Admin ID:</label>
+            <input type="text" id="admin_id" name="admin-id" required>-->
+            <label for="delete-doctor-id">Doctor ID:</label>
+            <input type="text" id="delete-doctor-id" name="doctor-id" required>
+            <button type="submit" class="btn">Delete Doctor</button>
+        </form>
+    </div>
+
+    <!-- Reset Password Form -->
+    <div id="reset-form-container">
+        <form id="reset-password-form">
+            <!--<label for="reset-admin-id">Admin ID:</label>
+            <input type="text" id="reset-admin-id" name="admin-id" required>-->
+            <label for="reset-doctor-id">Doctor ID:</label>
+            <input type="text" id="reset-doctor-id" name="doctor-id" required>
+            <label for="new-password">Enter New Password:</label>
+            <input type="password" id="new-password" name="new-password" required>
+            <label for="confirm-new-password">Confirm New Password:</label>
+            <input type="password" id="confirm-new-password" name="confirm-new-password" required>
+            <button type="submit" class="btn">Reset Password</button>
+        </form>
+    </div>
+
+    <h2>Doctor Table</h2>
+    <table id="doctor-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Table rows will be dynamically populated -->
+        </tbody>
+    </table>
+
+    <!-- Email Icon -->
+    <!--<a href="/email" id="email-icon">
+        <img src="static/Custom-Icon-Design-Pretty-Social-Media-2-Email.ico" alt="Email Icon">
+    </a>-->
+
+    <footer>
+         Your Gateway to Smarter Diabetic Retinopathy Management
+    </footer>
+
+    <script>
+        const addDoctorBtn = document.getElementById('add-doctor-btn');
+        const deleteDoctorBtn = document.getElementById('delete-doctor-btn');
+        const addFormContainer = document.getElementById('add-form-container');
+        const deleteFormContainer = document.getElementById('delete-form-container');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        // Toggle Add Doctor Form
+        addDoctorBtn.addEventListener('click', () => {
+            addFormContainer.style.display = 'block';
+            deleteFormContainer.style.display = 'none';
+        });
+
+        // Toggle Delete Doctor Form
+        deleteDoctorBtn.addEventListener('click', () => {
+            deleteFormContainer.style.display = 'block';
+            addFormContainer.style.display = 'none';
+        });
+
+
+ // Add Doctor Form Submission
+const addDoctorForm = document.getElementById('add-doctor-form');
+
+addDoctorForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm-password').value;
+    const email = document.getElementById('doctor-email').value;
+    console.log("Email:",email)
+
+    // Password Match Validation
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        document.getElementById('password').style.borderColor = "red";
+        document.getElementById('confirm-password').style.borderColor = "red";
+        return;
+    } else {
+        document.getElementById('password').style.borderColor = "";
+        document.getElementById('confirm-password').style.borderColor = "";
+    }
+
+    // Email Format Validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        alert("Please enter A valid email address.");
+        document.getElementById('doctor-email').style.borderColor = "red";
+        return;
+    } else {
+        document.getElementById('doctor-email').style.borderColor = "green";
+        verifyEmail(email);
+    }
+    
+
+    // Required Fields Validation
+    const requiredFields = ['doctor-id', 'doctor-name', 'doctor-email', 'password', 'confirm-password'];
+    for (const field of requiredFields) {
+        if (!document.getElementById(field).value) {
+            alert(`Please fill in the ${field.replace('-', ' ')} field.`);
+            return;
+        }
+    }
+
+    // Form Data
+    const formData = new FormData(addDoctorForm);
+
+    // Debugging Form Data
+    for (let pair of formData.entries()) {
+        console.log(pair[0] + ': ' + pair[1]);
+    }
+
+    // Fetch Request to Backend
+    fetch('/add-doctor', {
+        method: 'POST',
+        body: formData,
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log("Server Response:", data);
+        if (data.success) {
+            alert("Email sent and Doctor added successfully!");
+            location.reload(); // Refresh the page
+        } else {
+            alert("Failed to add doctor: " + data.message);
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        alert("An error occurred while adding the doctor.");
+    });
+});
+
+//function verifyEmail(email){
+    //console.log("Function call works");
+//}
+
+      
+    const deleteDoctorForm = document.getElementById('delete-doctor-form');
+
+    deleteDoctorForm.addEventListener('submit', (event) => {
+    event.preventDefault(); // Prevent the default form submission
+
+    // Collect form data
+    //const adminId = document.getElementById('admin_id').value;
+    const doctorId = document.getElementById('delete-doctor-id').value;
+
+    //console.log("Admin ID:", adminId);
+    console.log("Doctor ID:", doctorId);
+
+
+    // Create a JSON payload
+    const payload = {
+        //adminId: adminId,
+        doctorId: doctorId
+    };
+
+    // Send data to backend using fetch
+    fetch('/delete-doctor', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json', // Set Content-Type to application/json
+        },
+        body: JSON.stringify(payload), // Convert payload to JSON string
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert("Doctor deleted successfully!");
+            location.reload(); // Refresh the page to update the doctor table
+        } else {
+            alert("Failed to delete doctor: " + data.message);
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        alert("An error occurred while deleting the doctor.");
+    });
+});
+
+
+
+        // Load Doctor Table
+        function loadDoctorTable() {
+            fetch('/get-doctors')
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.querySelector('#doctor-table tbody');
+                    tableBody.innerHTML = ''; // Clear existing rows
+
+                    data.forEach(doctor => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${doctor.doctor_id}</td>
+                            <td>${doctor.name}</td>
+                            <td>${doctor.email}</td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                });
+        }
+
+
+
+
+
+
+        const resetPasswordBtn = document.getElementById('reset-password-btn');
+        const resetFormContainer = document.getElementById('reset-form-container');
+        const resetPasswordForm = document.getElementById('reset-password-form');
+
+        // Toggle Reset Password Form
+        resetPasswordBtn.addEventListener('click', () => {
+            resetFormContainer.style.display = 'block';
+        });
+
+        // Handle Reset Password Form Submission
+        resetPasswordForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Prevent default form submission
+
+            //const adminId = document.getElementById('reset-admin-id').value;
+            const doctorId = document.getElementById('reset-doctor-id').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmNewPassword = document.getElementById('confirm-new-password').value;
+
+            // Validate passwords
+            if (newPassword !== confirmNewPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            // Create a JSON payload
+            const payload = {
+               // adminId: adminId,
+                doctorId: doctorId,
+                newPassword: newPassword
+            };
+
+            // Send data to backend
+            fetch('/reset-password', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload),
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Password reset successfully!");
+                                // Hide the form after successful submission
+            resetFormContainer.style.display = 'none';
+
+// Optionally, clear the input fields
+resetPasswordForm.reset();
+                } else {
+                    alert("Failed to reset password: " + data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("An error occurred while resetting the password.");
+            });
+        });
+
+        // Initial load
+        loadDoctorTable();
+
+
+    </script>
+    <!-- JavaScript to Toggle Password Visibility -->
+<script>
+    function togglePassword(fieldId, icon) {
+        var passwordField = document.getElementById(fieldId);
+        
+        if (passwordField.type === "password") {
+            passwordField.type = "text";
+            icon.innerText = "visibility"; // Change icon to visibility_off
+        } else {
+            passwordField.type = "password";
+            icon.innerText = "visibility_off"; // Change icon back to visibility
+        }
+    }
+</script>
+<script>
+    function validateEmail() {
+      const emailInput = document.getElementById("doctor-email");
+      const emailStatus = document.getElementById("email-status");
+  
+      // Regular expression for basic email format validation
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  
+      if (emailPattern.test(emailInput.value)) {
+        emailStatus.innerHTML = "✅"; // Green checkmark if valid
+      } else {
+        emailStatus.innerHTML = "❌"; // Red cross if invalid
+      }
+    }
+  </script>
+<script>
+    async function verifyEmail() {
+        const email = document.getElementById("doctor-email").value;
+        const apiKey = "";  // Replace with your Hunter API key
+        const url = `https://api.hunter.io/v2/email-verifier?email=${email}&api_key=${apiKey}`;
+        const emailStatus = document.getElementById("email-status");
+
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+
+            console.log(data); // Debugging log
+
+            if (data.data && data.data.status) {
+                const status = data.data.status.toLowerCase();
+                
+                if (status === "valid" || status === "accept_all") {
+                    emailStatus.innerText = "✅"; // Show checkmark
+                    emailStatus.style.color = "green";
+                } else {
+                    emailStatus.innerText = "❌"; // Show cross
+                    emailStatus.style.color = "red";
+                }
+            } else {
+                emailStatus.innerText = "❌"; // Show cross
+                emailStatus.style.color = "red";
+            }
+        } catch (error) {
+            emailStatus.innerText = "❌"; // Show cross in case of error
+            emailStatus.style.color = "red";
+            console.error("API Error:", error);
+        }
+    }
+</script>
+
+</body>
+</html>

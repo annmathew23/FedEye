@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Image</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e6e6ff, #f0e6ff); /* Light purple gradient */
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+            color: #5a4fcf; /* Purple accent */
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Container Styles */
+        #preview-container {
+            max-width: 500px; /* Medium size */
+            width: 90%;
+            margin: 20px auto;
+            padding: 25px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #preview-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form Styles */
+        form {
+            max-width: 500px; /* Medium size */
+            width: 90%;
+            margin: 20px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        form:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #5a4fcf; /* Purple accent */
+            font-size: 1.1rem;
+        }
+
+        .file-input-container {
+            display: flex;
+            justify-content: center; /* Center-align the file input */
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            display: block;
+            padding: 12px;
+            border: 2px dashed #5a4fcf; /* Purple accent */
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            background-color: #f9f9f9;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+            width: auto; /* Adjust width to fit content */
+        }
+
+        input[type="file"]:hover {
+            border-color: #3a2fbf; /* Darker purple */
+            background-color: #f0f0f0;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #5a4fcf; /* Purple accent */
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #3a2fbf; /* Darker purple */
+            transform: scale(1.02);
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Flash Messages */
+        ul {
+            max-width: 500px; /* Medium size */
+            width: 90%;
+            margin: 10px auto;
+            padding: 15px;
+            background-color: #ffefef;
+            border: 1px solid #ffcccc;
+            border-radius: 10px;
+            color: #a33;
+            list-style: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        ul li {
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            form, #preview-container {
+                width: 90%;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            button {
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        form, #preview-container, ul {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload Profile Picture</h1>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <!-- File upload form -->
+    <form id="upload-form" method="POST" enctype="multipart/form-data">
+        <label for="image-input">Select an Image:</label>
+        <div class="file-input-container">
+            <input type="file" id="image-input" accept="image/*" required>
+        </div>
+        <div id="preview-container">
+            <img id="preview-image" src="#" alt="Image Preview" style="display: none;">
+        </div>
+        <button type="button" id="crop-button" disabled>Crop and Upload</button>
+    </form>
+
+    <!-- Include Cropper.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script>
+        const imageInput = document.getElementById('image-input');
+        const previewImage = document.getElementById('preview-image');
+        const cropButton = document.getElementById('crop-button');
+        let cropper;
+
+        // Event listener for image input
+        imageInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImage.src = e.target.result;
+                    previewImage.style.display = 'block';
+
+                    // Initialize Cropper.js
+                    if (cropper) {
+                        cropper.destroy(); // Destroy previous cropper instance
+                    }
+                    cropper = new Cropper(previewImage, {
+                        aspectRatio: 1, // Example: Square crop
+                        viewMode: 2
+                    });
+                    cropButton.disabled = false; // Enable the crop button
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Event listener for crop and upload
+        cropButton.addEventListener('click', async () => {
+            if (cropper) {
+                const croppedCanvas = cropper.getCroppedCanvas(); // Get cropped image as a canvas
+                const croppedImage = await croppedCanvas.toBlob((blob) => {
+                    // Send the cropped image to the backend
+                    const formData = new FormData();
+                    formData.append('image', blob, 'cropped_image.png');
+                    // Add other form data if needed (e.g., email)
+                    // formData.append('email', 'example@example.com');
+
+                    fetch('/upload', {
+                        method: 'POST',
+                        body: formData,
+                    })
+                        .then((response) => response.json())
+                        .then((data) => {
+                            alert(data.message || 'Image uploaded successfully!');
+                            window.location.reload(); // Refresh the page
+                        })
+                        .catch((error) => {
+                            console.error('Error:', error);
+                            alert('An error occurred while uploading the image.');
+                        });
+                }, 'image/png'); // Blob type
+            }
+        });
+    </script>
+</body>
+</html>
